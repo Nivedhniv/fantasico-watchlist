@@ -1,65 +1,57 @@
 <p align="center">
-  <img src="Icon/newicon.png" alt="Dowatch icon" width="180">
-</p>
-<p>
-    <h1 align="center">DoWatch</h1>
+  <img src="Icon/newicon.png" alt="DoWatch icon" width="180">
 </p>
 
-**Your personal corner of the entertainment world.**
+<h1 align="center">DoWatch</h1>
 
-Dowatch is an Android watchlist application designed to help you organize the movies and TV shows you want to watch, are currently watching, or have already completed, all in one place.
+<p align="center"><strong>Your personal corner of the entertainment world.</strong></p>
 
-Discover titles, manage your watchlist, track your progress, and keep your personal ratings and reviews together in an interface designed to make browsing feel cinematic.
+DoWatch is an Android application for organising movies and TV shows. Users can discover titles, manage a watchlist, track viewing progress and record ratings and reviews through a cinematic interface.
 
-## ✨ Features
+## Features
 
-- 🔎 **Search & Discover:** Search for movies and TV shows using TMDb.
-- 🎬 **Personal Watchlist:** Keep your entertainment list organized in one place.
-- 📌 **Status Management:** Categorize titles by their watching status.
-- ⭐ **Personal Ratings & Reviews:** Rate titles and record your own thoughts.
-- 📝 **Personal Notes:** Keep notes about the titles you add.
-- 📅 **Upcoming Titles:** Keep track of planned releases and dates.
-- 🎨 **Cinematic Interface:** Artwork, fading backdrops, custom colours, and carefully designed detail screens.
-- 💾 **Local Storage:** Save your watchlist locally using Room.
-- 🐥 **DoChick:** Meet the little mascot that gives Dowatch its identity.
+| Feature | Description |
+|---|---|
+| Search and discovery | Find movies and TV shows using TMDB |
+| Watchlist management | Keep all saved titles in one place |
+| Viewing status | Organise titles as planned, watching or completed |
+| Ratings and reviews | Rate titles and record your opinions |
+| Personal notes | Attach notes to any saved title |
+| Upcoming titles | Track planned releases and their dates |
+| Cinematic interface | Artwork, fading backdrops and custom colours |
+| Local storage | Watchlist data is saved on the device with Room |
 
-## 📱 Screenshots
+The app also features **DoChick**, the DoWatch mascot.
 
-Screenshots of Dowatch will be added here.
+<!-- ## Screenshots
 
-<!-- Add screenshots from your app here using:
-![Home Screen](screenshots/home.png)
-![Search Screen](screenshots/search.png)
-![Details Screen](screenshots/details.png)
-![Account Screen](screenshots/account.png)
+![Home](screenshots/home.png)
+![Search](screenshots/search.png)
+![Details](screenshots/details.png)
+![Account](screenshots/account.png)
 -->
 
-## 🛠️ Built With
+## Tech Stack
 
-- **Kotlin** for application logic
-- **XML layouts** for the user interface
-- **Android SDK** for Android development
-- **Room** for local database storage
-- **TMDb API** for movie and TV show information
-- **Retrofit** for API communication, if used in the current implementation
-- **Android Studio** as the development environment
+- **Language:** Kotlin
+- **UI:** XML layouts
+- **Platform:** Android SDK
+- **Database:** Room
+- **Data source:** TMDB API
+- **IDE:** Android Studio
 
-## 🚀 Getting Started
+## Getting Started
 
-### Requirements
+### Install the APK
 
-- Android device compatible with the app's configured minimum SDK
-- Android Studio, if building from source
-- A TMDb API key for API-powered features
+1. Download the latest APK from [GitHub Releases](https://github.com/Nivedhniv/fantasico-watchlist/releases).
+2. Open the file on your Android device.
+3. If prompted, allow installation from that source.
+4. Install and launch DoWatch.
 
-### Installation
+### Build from Source
 
-1. Download the APK from the project's GitHub Releases.
-2. Open the downloaded APK on your Android device.
-3. Allow installation from that source if Android asks for permission.
-4. Install and launch Dowatch.
-
-### Building From Source
+**Prerequisites:** Android Studio and a TMDB API key.
 
 1. Clone the repository:
 
@@ -68,36 +60,32 @@ Screenshots of Dowatch will be added here.
    ```
 
 2. Open the project in Android Studio.
-3. Configure your TMDb API credentials using the project's expected configuration.
-4. Sync Gradle and build the application.
+3. Add your TMDB API credentials to the project configuration.
+4. Sync Gradle, then build and run the app.
 
-**Important:** Never commit API keys, passwords, or other secrets to the repository. Follow TMDb's current API attribution and usage requirements.
+> **Note:** Never commit API keys or other secrets to the repository.
 
-## 🎞️ What Dowatch Is (and Isn't)
-
-Dowatch helps you organize and track your entertainment watchlist. It does **not** stream, host, or provide access to movies or TV episodes.
-
-Movie and TV show information is provided through TMDb. Dowatch is an independent project and is not endorsed by or affiliated with TMDb.
-
-## 🗺️ Roadmap
-
-Potential future improvements include:
+## Roadmap
 
 - Home-screen widgets
-- Upcoming-title notifications
+- Notifications for upcoming titles
 - Improved caching and performance
-- Further interface and usability refinements
+- Interface and usability refinements
 
-## 🤝 Contributions & Feedback
+## Contributing
 
-Suggestions, bug reports, and feedback are welcome. If you try Dowatch, feel free to share your experience or open an issue in the repository.
+Bug reports, suggestions and feedback are welcome. Please open an issue in the repository.
 
-## 📄 License
+## Disclaimer
+
+DoWatch is a tracking tool only. It does not stream, host or provide access to any movies or TV episodes.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## License
 
 Released under the [MIT License](LICENSE).
 
-## 💗 Made With Care
+---
 
-Dowatch began as a personal project and grew into an exploration of Android development, interface design, and the little details that make an app feel personal.
-
-Built with Kotlin, curiosity, Love and a little chick named DoeChick. 🐥
+<p align="center">Built with Kotlin, curiosity and care. 🐥</p>
