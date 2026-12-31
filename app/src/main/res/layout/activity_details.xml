@@ -338,4 +338,12 @@
         </FrameLayout>
 
     </FrameLayout>
+
+    <com.example.dowatch.ConfettiView
+        android:id="@+id/confettiView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:elevation="20dp"
+        android:clickable="false"
+        android:focusable="false" />
 </androidx.constraintlayout.widget.ConstraintLayout>

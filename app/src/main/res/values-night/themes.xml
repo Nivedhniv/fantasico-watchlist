@@ -2,6 +2,85 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.DoWatch" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    </style>
+
+    <style name="Theme.DoWatch.Pink" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#FFB0CA</item>
+        <item name="colorOnPrimary">#640B37</item>
+        <item name="colorPrimaryContainer">#8E2153</item>
+        <item name="colorOnPrimaryContainer">#FFD9E3</item>
+        <item name="colorSecondary">#E2BDC7</item>
+        <item name="colorOnSecondary">#422931</item>
+        <item name="colorSecondaryContainer">#5A3F47</item>
+        <item name="colorOnSecondaryContainer">#FFD9E3</item>
+        <item name="colorSurface">#181113</item>
+        <item name="colorOnSurface">#ECE0E2</item>
+        <item name="colorOnSurfaceVariant">#D5C2C6</item>
+        <item name="colorSurfaceInverse">#ECE0E2</item>
+        <item name="colorOnSurfaceInverse">#201518</item>
+    </style>
+
+    <style name="Theme.DoWatch.Purple" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#D3BBFF</item>
+        <item name="colorOnPrimary">#3B1D78</item>
+        <item name="colorPrimaryContainer">#523590</item>
+        <item name="colorOnPrimaryContainer">#EBDDFF</item>
+        <item name="colorSecondary">#CCC2DC</item>
+        <item name="colorOnSecondary">#332D41</item>
+        <item name="colorSecondaryContainer">#4A4458</item>
+        <item name="colorOnSecondaryContainer">#E8DEF8</item>
+        <item name="colorSurface">#141218</item>
+        <item name="colorOnSurface">#E6E0E9</item>
+        <item name="colorOnSurfaceVariant">#CAC4CF</item>
+        <item name="colorSurfaceInverse">#E6E0E9</item>
+        <item name="colorOnSurfaceInverse">#1B1721</item>
+    </style>
+
+    <style name="Theme.DoWatch.Blue" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#ABC7FF</item>
+        <item name="colorOnPrimary">#002F65</item>
+        <item name="colorPrimaryContainer">#0B458E</item>
+        <item name="colorOnPrimaryContainer">#D7E2FF</item>
+        <item name="colorSecondary">#BEC6DC</item>
+        <item name="colorOnSecondary">#283041</item>
+        <item name="colorSecondaryContainer">#3E4759</item>
+        <item name="colorOnSecondaryContainer">#DAE2F9</item>
+        <item name="colorSurface">#111318</item>
+        <item name="colorOnSurface">#E2E2E9</item>
+        <item name="colorOnSurfaceVariant">#C4C6D0</item>
+        <item name="colorSurfaceInverse">#E2E2E9</item>
+        <item name="colorOnSurfaceInverse">#151A23</item>
+    </style>
+
+    <style name="Theme.DoWatch.Yellow" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#F5BD42</item>
+        <item name="colorOnPrimary">#422C00</item>
+        <item name="colorPrimaryContainer">#5F4100</item>
+        <item name="colorOnPrimaryContainer">#FFDEA3</item>
+        <item name="colorSecondary">#DBC3A0</item>
+        <item name="colorOnSecondary">#3C2E15</item>
+        <item name="colorSecondaryContainer">#54442A</item>
+        <item name="colorOnSecondaryContainer">#F8DFBA</item>
+        <item name="colorSurface">#18130B</item>
+        <item name="colorOnSurface">#EBE1D4</item>
+        <item name="colorOnSurfaceVariant">#D2C5B4</item>
+        <item name="colorSurfaceInverse">#EBE1D4</item>
+        <item name="colorOnSurfaceInverse">#1E1910</item>
+    </style>
+
+    <style name="Theme.DoWatch.Mono" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#E2E2E2</item>
+        <item name="colorOnPrimary">#1A1A1A</item>
+        <item name="colorPrimaryContainer">#3A3A3A</item>
+        <item name="colorOnPrimaryContainer">#F2F2F2</item>
+        <item name="colorSecondary">#C6C6C6</item>
+        <item name="colorOnSecondary">#2B2B2B</item>
+        <item name="colorSecondaryContainer">#444444</item>
+        <item name="colorOnSecondaryContainer">#ECECEC</item>
+        <item name="colorSurface">#121212</item>
+        <item name="colorOnSurface">#EAEAEA</item>
+        <item name="colorOnSurfaceVariant">#BDBDBD</item>
+        <item name="colorSurfaceInverse">#EAEAEA</item>
+        <item name="colorOnSurfaceInverse">#171717</item>
     </style>
 </resources>

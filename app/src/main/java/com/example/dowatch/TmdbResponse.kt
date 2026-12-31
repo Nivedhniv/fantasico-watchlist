@@ -14,7 +14,8 @@ data class TmdbSearchResult(
     val vote_average: Double?,
     val release_date: String?,
     val first_air_date: String?,
-    val genre_ids: List<Int>?
+    val genre_ids: List<Int>?,
+    val media_type: String? = null
 )
 
 data class TmdbDetailsResponse(

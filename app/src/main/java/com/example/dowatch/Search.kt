@@ -2,7 +2,7 @@ package com.example.dowatch
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -42,6 +42,7 @@ import java.net.UnknownHostException
 class Search : AppCompatActivity() {
 
     private lateinit var suggestions: MaterialCardView
+    private lateinit var historyHeader: LinearLayout
     private lateinit var searchTxt: SearchView
     private lateinit var searchEditText: EditText
     private lateinit var suggestionContainer: LinearLayout
@@ -49,6 +50,13 @@ class Search : AppCompatActivity() {
     private lateinit var resultArea: ScrollView
     private lateinit var resultsContainer: GridLayout
     private lateinit var mainView: View
+
+    private val historyPrefs: SharedPreferences by lazy {
+        getSharedPreferences("search_prefs", Context.MODE_PRIVATE)
+    }
+    private val HISTORY_KEY = "search_history"
+    private val MAX_HISTORY = 10
+    private val HISTORY_DELIMITER = "|||"
 
     private var suggestionJob: Job? = null
     private var searchJob: Job? = null
@@ -77,12 +85,14 @@ class Search : AppCompatActivity() {
         }
 
         suggestions = findViewById(R.id.searchSuggestions)
+        historyHeader = findViewById(R.id.historyHeader)
         searchTxt = findViewById(R.id.Search)
         suggestionContainer = findViewById(R.id.suggestionContainer)
         loading = findViewById(R.id.loading)
         resultArea = findViewById(R.id.resultarea)
         resultsContainer = findViewById(R.id.result)
         val backButton = findViewById<ImageButton>(R.id.Back)
+        val clearHistoryBtn = findViewById<ImageButton>(R.id.clearHistory)
 
         searchEditText = searchTxt.findViewById(
             androidx.appcompat.R.id.search_src_text
@@ -115,6 +125,12 @@ class Search : AppCompatActivity() {
             finish()
         }
 
+        clearHistoryBtn.setOnClickListener {
+            clearHistory()
+        }
+
+        loadHistory()
+
         searchTxt.setOnQueryTextListener(
             object : SearchView.OnQueryTextListener {
 
@@ -131,6 +147,7 @@ class Search : AppCompatActivity() {
                     hideKeyboard()
                     searchEditText.clearFocus()
 
+                    saveHistory(cleanQuery)
                     searchMovies(cleanQuery)
                     return true
                 }
@@ -144,10 +161,11 @@ class Search : AppCompatActivity() {
                         suggestionJob?.cancel()
                         latestSuggestionQuery = query
                         suggestionContainer.removeAllViews()
-                        suggestions.visibility = View.GONE
+                        loadHistory()
                         return true
                     }
 
+                    suggestions.visibility = View.GONE
                     loadSuggestions(query)
                     return true
                 }
@@ -160,18 +178,17 @@ class Search : AppCompatActivity() {
         latestSuggestionQuery = query
 
         suggestionJob = lifecycleScope.launch {
-            // Avoid sending a request for every keystroke.
             delay(SUGGESTION_DEBOUNCE_MS)
 
             if (query != latestSuggestionQuery) return@launch
 
+            historyHeader.visibility = View.GONE
             suggestions.visibility = View.VISIBLE
             suggestionContainer.removeAllViews()
 
             try {
                 val response = TmdbRetrofitClient.api.searchMovies(query)
 
-                // Ignore responses belonging to older queries.
                 if (query != latestSuggestionQuery) return@launch
 
                 val results = response.results.orEmpty()
@@ -203,6 +220,7 @@ class Search : AppCompatActivity() {
                         suggestionJob?.cancel()
                         hideKeyboard()
                         searchEditText.clearFocus()
+                        saveHistory(title)
                         searchMovies(title)
                     }
 
@@ -250,21 +268,13 @@ class Search : AppCompatActivity() {
 
         searchJob = lifecycleScope.launch {
             try {
-                /*
-                 * Each endpoint is handled independently.
-                 * If one fails, the other can still provide results.
-                 */
-                // supervisorScope prevents one failed endpoint from cancelling
-                // the parent search coroutine and crashing the Activity.
                 val (movieResponse, tvResponse) = supervisorScope {
                     val movieTask = async {
                         TmdbRetrofitClient.api.searchMovies(cleanQuery)
                     }
-
                     val tvTask = async {
                         TmdbRetrofitClient.api.searchTvShows(cleanQuery)
                     }
-
                     val movies = try {
                         movieTask.await()
                     } catch (e: CancellationException) {
@@ -273,7 +283,6 @@ class Search : AppCompatActivity() {
                         Log.e(TAG_SEARCH, "Movie search failed for: $cleanQuery", e)
                         null
                     }
-
                     val tvShows = try {
                         tvTask.await()
                     } catch (e: CancellationException) {
@@ -282,7 +291,6 @@ class Search : AppCompatActivity() {
                         Log.e(TAG_SEARCH, "TV search failed for: $cleanQuery", e)
                         null
                     }
-
                     movies to tvShows
                 }
 
@@ -331,7 +339,7 @@ class Search : AppCompatActivity() {
                     }
 
                     Glide.with(this@Search)
-                        .load(posterUrl)
+                        .art(posterUrl, "${mediaType}_${result.id}")
                         .into(poster)
 
                     resultsContainer.addView(movieCard)
@@ -369,7 +377,6 @@ class Search : AppCompatActivity() {
                 )
                 showConnectionMessage(e)
             } finally {
-                // A cancelled older search must not hide a newer search's loader.
                 if (cleanQuery == latestSearchQuery) {
                     loading.visibility = View.GONE
                 }
@@ -383,30 +390,7 @@ class Search : AppCompatActivity() {
         posterUrl: String?
     ) {
         try {
-            val app = application as Application
-            val externalKey = "${mediaType}_$externalId"
-
-            val savedShow = app.database.showDao()
-                .getShowByExternalId(externalKey)
-
-            val target = if (savedShow != null) {
-                usr_details::class.java
-            } else {
-                details::class.java
-            }
-
-            val intent = Intent(this@Search, target).apply {
-                putExtra("id", externalId.toString())
-                putExtra("mediaType", mediaType)
-                putExtra("poster", posterUrl)
-
-                if (savedShow != null) {
-                    putExtra("SHOW_ID", savedShow.id)
-                }
-            }
-
-            startActivity(intent)
-
+            startActivity(detailsIntent("${mediaType}_$externalId", posterUrl))
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -467,6 +451,81 @@ class Search : AppCompatActivity() {
         ) as InputMethodManager
 
         imm.hideSoftInputFromWindow(searchEditText.windowToken, 0)
+    }
+
+    /* ---------- Search history (SharedPreferences cache) ---------- */
+
+    private fun loadHistory() {
+        val history = getHistoryList()
+        suggestionContainer.removeAllViews()
+        if (history.isEmpty()) {
+            historyHeader.visibility = View.GONE
+            suggestions.visibility = View.GONE
+            return
+        }
+        historyHeader.visibility = View.VISIBLE
+        suggestions.visibility = View.VISIBLE
+        for (query in history) {
+            addHistoryRow(query)
+        }
+    }
+
+    private fun getHistoryList(): List<String> {
+        val value = historyPrefs.getString(HISTORY_KEY, "").orEmpty()
+        return if (value.isBlank()) emptyList() else value.split(HISTORY_DELIMITER).filter { it.isNotBlank() }
+    }
+
+    private fun saveHistory(query: String) {
+        val clean = query.trim()
+        if (clean.isBlank()) return
+
+        val list = getHistoryList().toMutableList()
+        list.removeAll { it.equals(clean, ignoreCase = true) }
+        list.add(0, clean)
+        if (list.size > MAX_HISTORY) {
+            list.removeAt(list.size - 1)
+        }
+
+        historyPrefs.edit().putString(HISTORY_KEY, list.joinToString(HISTORY_DELIMITER)).apply()
+    }
+
+    private fun clearHistory() {
+        historyPrefs.edit().remove(HISTORY_KEY).apply()
+        loadHistory()
+        showMessage("Search history cleared")
+    }
+
+    private fun removeHistoryItem(query: String) {
+        val list = getHistoryList().toMutableList()
+        list.removeAll { it.equals(query, ignoreCase = true) }
+        historyPrefs.edit().putString(HISTORY_KEY, list.joinToString(HISTORY_DELIMITER)).apply()
+        loadHistory()
+    }
+
+    private fun addHistoryRow(query: String) {
+        val row = layoutInflater.inflate(R.layout.search_history_item, suggestionContainer, false)
+        row.findViewById<TextView>(R.id.historyText).text = query
+
+        val removeBtn = row.findViewById<ImageButton>(R.id.historyRemove)
+        removeBtn.setOnClickListener {
+            removeHistoryItem(query)
+        }
+
+        row.setOnClickListener {
+            onHistoryItemClick(query)
+        }
+
+        suggestionContainer.addView(row)
+    }
+
+    private fun onHistoryItemClick(query: String) {
+        searchEditText.setText(query)
+        searchEditText.setSelection(query.length)
+        suggestions.visibility = View.GONE
+        hideKeyboard()
+        searchEditText.clearFocus()
+        saveHistory(query)
+        searchMovies(query)
     }
 
     override fun onDestroy() {

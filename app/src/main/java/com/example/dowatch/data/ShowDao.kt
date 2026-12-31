@@ -8,6 +8,9 @@ import androidx.room.Update
 
 @Dao
 interface ShowDao{
+    @Query("SELECT DISTINCT externalId FROM Show ORDER BY externalId")
+    fun savedIds(): kotlinx.coroutines.flow.Flow<List<String>>
+
     @Insert
     suspend fun insertshow(show: Show)
 
@@ -48,4 +51,11 @@ interface ShowDao{
 
     @Update
     suspend fun updateShow(show: Show)
+
+    @Query("""
+    UPDATE Show SET releaseDate = :releaseDate
+    WHERE id = :id AND status = 'Upcoming'
+    AND (releaseDate IS NULL OR TRIM(releaseDate) = '')
+    """)
+    suspend fun restoreReleaseDate(id: Int, releaseDate: String): Int
 }

@@ -39,8 +39,8 @@
                                     android:padding="10dp"
                                     android:orientation="horizontal">
                                     <ImageView
-                                        android:layout_width="150dp"
-                                        android:layout_height="150dp"
+                                        android:layout_width="130dp"
+                                        android:layout_height="130dp"
                                         android:src="@drawable/happy"/>
                                     <LinearLayout
                                         android:layout_width="wrap_content"
@@ -52,7 +52,7 @@
                                             android:textColor="?attr/colorPrimary"
                                             android:layout_height="wrap_content"
                                             android:text="DoWatch"
-                                            android:textSize="30dp"
+                                            android:textSize="25dp"
                                             android:textStyle="bold"/>
 
                                         <TextView

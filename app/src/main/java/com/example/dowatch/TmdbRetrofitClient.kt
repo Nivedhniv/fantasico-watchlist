@@ -27,5 +27,5 @@ object TmdbRetrofitClient {
         .addConverterFactory(GsonConverterFactory.create())
         .build()
 
-    val api = retrofit.create(TmdbApi::class.java)
+    val api: TmdbApi = CachedTmdb(retrofit.create(TmdbApi::class.java))
 }

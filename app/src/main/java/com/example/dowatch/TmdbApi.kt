@@ -5,6 +5,9 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface TmdbApi {
+    @GET("trending/all/day")
+    suspend fun trendingToday(): TmdbSearchResponse
+
 
     @GET("search/movie")
     suspend fun searchMovies(

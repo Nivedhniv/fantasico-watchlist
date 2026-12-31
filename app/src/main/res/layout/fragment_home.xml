@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorOnSurfaceInverse"
+    tools:context=".HomeFragment">
+
+    <LinearLayout
+        android:id="@+id/linearLayout2"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/toppanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:outlineAmbientShadowColor="@color/black"
+            android:outlineProvider="none"
+            android:visibility="gone"
+            app:cardCornerRadius="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/greeting"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|center"
+                android:layout_marginStart="20dp"
+                android:text="@string/greetings"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+            </View>
+
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/loading"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="visible">
+
+            <ProgressBar
+                android:id="@+id/progressBar2"
+                style="?android:attr/progressBarStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:visibility="visible" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ScrollView
+                android:id="@+id/content"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/materialCardView"
+                app:layout_constraintVertical_bias="0.0">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="150dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/released"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/releaseHeading"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingHorizontal="16dp"
+                            android:textColor="?attr/colorPrimary"
+                            android:textSize="17sp" />
+
+                        <androidx.viewpager2.widget.ViewPager2
+                            android:id="@+id/releasePager"
+                            android:layout_width="match_parent"
+                            android:layout_height="332dp" />
+
+                        <LinearLayout
+                            android:id="@+id/releaseDots"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:importantForAccessibility="no"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/welcome"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="24dp"
+                            android:orientation="vertical"
+                            android:padding="30dp">
+
+                            <TextView
+                                android:id="@+id/msg"
+                                android:layout_width="200dp"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="end"
+                                android:background="@drawable/chatbubble"
+                                android:lines="3"
+                                android:padding="10dp"
+                                android:textColor="?attr/colorOnPrimary" />
+
+                            <ImageView
+                                android:id="@+id/chip"
+                                android:layout_width="70dp"
+                                android:layout_height="70dp"
+                                android:layout_gravity="start"
+                                app:srcCompat="@drawable/waiting" />
+
+                            <EditText
+                                android:id="@+id/name"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/cardlight"
+                                android:hint="Name"
+                                android:padding="10dp"
+                                android:textColor="?attr/colorOnPrimaryContainer" />
+
+                            <Button
+                                android:id="@+id/nameok"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="end"
+                                android:layout_marginTop="10dp"
+                                android:text="Ok" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/one"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="8dp"
+                        android:paddingHorizontal="20dp"
+                        android:gravity="center_vertical"
+                        android:drawableEnd="@drawable/more_arrow"
+                        android:background="?attr/selectableItemBackground"
+                        android:text="@string/watching"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <HorizontalScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:scrollbars="none">
+                            <LinearLayout
+                                android:id="@+id/current"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="8dp"
+                                android:orientation="horizontal" />
+                        </HorizontalScrollView>
+
+                        <View
+                            android:id="@+id/fade_current"
+                            android:layout_width="44dp"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="right"
+                            android:importantForAccessibility="no"
+                            android:background="@drawable/row_more" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/two"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="8dp"
+                        android:paddingHorizontal="20dp"
+                        android:gravity="center_vertical"
+                        android:drawableEnd="@drawable/more_arrow"
+                        android:background="?attr/selectableItemBackground"
+                        android:text="Upcoming"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <HorizontalScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:scrollbars="none">
+                            <LinearLayout
+                                android:id="@+id/upcoming"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="8dp"
+                                android:orientation="horizontal" />
+                        </HorizontalScrollView>
+
+                        <View
+                            android:id="@+id/fade_upcoming"
+                            android:layout_width="44dp"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="right"
+                            android:importantForAccessibility="no"
+                            android:background="@drawable/row_more" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/three"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="8dp"
+                        android:paddingHorizontal="20dp"
+                        android:gravity="center_vertical"
+                        android:drawableEnd="@drawable/more_arrow"
+                        android:background="?attr/selectableItemBackground"
+                        android:text="@string/plan"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <HorizontalScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:scrollbars="none">
+                            <LinearLayout
+                                android:id="@+id/planwatch"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="8dp"
+                                android:orientation="horizontal" />
+                        </HorizontalScrollView>
+
+                        <View
+                            android:id="@+id/fade_planwatch"
+                            android:layout_width="44dp"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="right"
+                            android:importantForAccessibility="no"
+                            android:background="@drawable/row_more" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/four"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="8dp"
+                        android:paddingHorizontal="10dp"
+                        android:gravity="center_vertical"
+                        android:drawableEnd="@drawable/more_arrow"
+                        android:background="?attr/selectableItemBackground"
+                        android:text="@string/completed"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <HorizontalScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:scrollbars="none">
+                            <LinearLayout
+                                android:id="@+id/completed"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingStart="20dp"
+                                android:paddingEnd="8dp"
+                                android:orientation="horizontal" />
+                        </HorizontalScrollView>
+
+                        <View
+                            android:id="@+id/fade_completed"
+                            android:layout_width="44dp"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="right"
+                            android:importantForAccessibility="no"
+                            android:background="@drawable/row_more" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/five"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="8dp"
+                        android:paddingHorizontal="20dp"
+                        android:gravity="center_vertical"
+                        android:drawableEnd="@drawable/more_arrow"
+                        android:background="?attr/selectableItemBackground"
+                        android:text="Dropped"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <HorizontalScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:scrollbars="none">
+                            <LinearLayout
+                                android:id="@+id/dropped"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="8dp"
+                                android:orientation="horizontal" />
+                        </HorizontalScrollView>
+
+                        <View
+                            android:id="@+id/fade_dropped"
+                            android:layout_width="44dp"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="right"
+                            android:importantForAccessibility="no"
+                            android:background="@drawable/row_more" />
+                    </FrameLayout>
+
+                </LinearLayout>
+            </ScrollView>
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="20dp"
+                android:src="@drawable/gradient" />
+        </FrameLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

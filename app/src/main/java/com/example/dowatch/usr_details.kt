@@ -252,10 +252,7 @@ class usr_details : AppCompatActivity() {
 
                 if (show.status in listOf("Upcoming")) {
                     drop.visibility = View.GONE
-                    drop.visibility=View.GONE
-                    watching.visibility=View.GONE
                     ratingarea.visibility=View.GONE
-                    later.visibility = View.GONE
                     complete.visibility = View.GONE
                 }
                 if (show.status in listOf("Dropped", "Completed")) {
@@ -502,6 +499,7 @@ class usr_details : AppCompatActivity() {
             } catch (e: Exception) {
                 null
             }
+            val currentDate = Date()
 
             year.text = when {
                 date == null -> "Year unavailable"
@@ -511,12 +509,22 @@ class usr_details : AppCompatActivity() {
 
                 else -> date
             }
-
             val today = java.time.LocalDate.now()
             val releaseDate = try {
                 date?.let { java.time.LocalDate.parse(it) }
             } catch (e: Exception) {
                 null
+            }
+            val watching = findViewById<Button>(R.id.Watch)
+            val later = findViewById<Button>(R.id.later)
+
+            if (releaseDate != null && !releaseDate.isAfter(today)) {
+                watching.visibility = View.VISIBLE
+                later.visibility = View.VISIBLE
+            }
+            else{
+                    watching.visibility = View.GONE
+                    later.visibility = View.GONE
             }
 
             val days = releaseDate?.let {
@@ -526,16 +534,15 @@ class usr_details : AppCompatActivity() {
             val releaseCountdown=findViewById<TextView>(R.id.releaseCountdown)
             if (days != null && days >= 0) {
                 releaseCountdown.visibility = View.VISIBLE
-
                 releaseCountdown.text = when (days) {
                     0L -> "Releasing today"
                     1L -> "Releasing tomorrow"
                     else -> "Releasing in $days days"
                 }
-            } else {
+            }
+            else {
                 releaseCountdown.visibility = View.GONE
             }
-
             rating.text = response.vote_average?.let {
                 String.format(java.util.Locale.US, "%.1f", it)
             } ?: "N/A"
@@ -564,11 +571,11 @@ class usr_details : AppCompatActivity() {
             }
 
             Glide.with(this@usr_details)
-                .load(posterUrl)
+                .art(posterUrl, "${mediaType}_$id")
                 .into(poster)
 
             Glide.with(this@usr_details)
-                .load(backdropUrl ?: posterUrl)
+                .art(backdropUrl ?: posterUrl, "${mediaType}_$id")
                 .into(header)
 
             try {
@@ -602,7 +609,7 @@ class usr_details : AppCompatActivity() {
                         }
 
                         Glide.with(this@usr_details)
-                            .load(imageUrl)
+                            .art(imageUrl, "${mediaType}_$id")
                             .placeholder(R.drawable.round_account_circle_24)
                             .error(R.drawable.round_account_circle_24)
                             .circleCrop()
@@ -646,7 +653,7 @@ class usr_details : AppCompatActivity() {
                             }
 
                             Glide.with(this@usr_details)
-                                .load(imageUrl)
+                                .art(imageUrl, "${mediaType}_$id")
                                 .placeholder(R.drawable.round_account_circle_24)
                                 .error(R.drawable.round_account_circle_24)
                                 .circleCrop()

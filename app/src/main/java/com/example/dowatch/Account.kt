@@ -93,7 +93,7 @@ class Account : AppCompatActivity() {
 
         // Load saved profile picture
         loadProfileImage()
-
+        ThemeManager.bindThemePicker(findViewById(R.id.main), this)
 
         val about=findViewById<LinearLayout>(R.id.about)
         about.setOnClickListener {
@@ -197,42 +197,9 @@ class Account : AppCompatActivity() {
     }
     private fun updateDashboard() {
         lifecycleScope.launch {
-
-            val usrbadge=findViewById<TextView>(R.id.usrbadge)
-
             val app = application as Application
             val shows = app.database.showDao().getAllShows()
-
-            findViewById<TextView>(R.id.totalTitlesCount).text =
-                shows.size.toString()
-
-            findViewById<TextView>(R.id.watchingCount).text =
-                shows.count { it.status == "Currently Watching" }.toString()
-
-            findViewById<TextView>(R.id.completedCount).text =
-                shows.count { it.status == "Completed" }.toString()
-
-            findViewById<TextView>(R.id.planToWatchCount).text =
-                shows.count { it.status == "Plan To Watch" }.toString()
-
-            findViewById<TextView>(R.id.upcomingCount).text =
-                shows.count { it.status == "Upcoming" }.toString()
-
-            findViewById<TextView>(R.id.droppedCount).text =
-                shows.count { it.status == "Dropped" }.toString()
-
-            val total = shows.size
-
-            usrbadge.text = when {
-                total == 0 -> "Newbie"
-                total < 10 -> "Beginner"
-                total < 25 -> "Enthusiast"
-                total < 50 -> "Pro"
-                total < 75 -> "Expert"
-                total < 100 -> "Master"
-                else -> "Legend"
-            }
-
+            DashboardHelper.update(findViewById(R.id.main), shows)
         }
     }
 

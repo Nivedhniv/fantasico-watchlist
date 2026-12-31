@@ -95,23 +95,58 @@
             android:layout_marginEnd="20dp"
             android:layout_marginTop="145dp"
             app:cardCornerRadius="16dp">
-            <ScrollView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:scrollbars="none">
+                android:orientation="vertical">
                 <LinearLayout
-                    android:id="@+id/suggestionContainer"
+                    android:id="@+id/historyHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="10dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Recent searches"
+                        android:textStyle="bold"
+                        android:textSize="12dp"
+                        android:textColor="?attr/colorOnSurface"/>
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"/>
+                    <ImageButton
+                        android:id="@+id/clearHistory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        app:srcCompat="@drawable/baseline_close_24"
+                        android:contentDescription="Clear history"
+                        android:visibility="gone"
+                        app:tint="?attr/colorOnSurface"/>
                 </LinearLayout>
-            </ScrollView>
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:layout_gravity="bottom"
-                android:background="@drawable/toptobtmgradient"/>
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none">
+                    <LinearLayout
+                        android:id="@+id/suggestionContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                    </LinearLayout>
+                </ScrollView>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_gravity="bottom"
+                    android:background="@drawable/toptobtmgradient"/>
+            </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
         <View
             android:layout_width="match_parent"

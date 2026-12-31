@@ -141,6 +141,7 @@ class details : AppCompatActivity() {
                         "https://image.tmdb.org/t/p/w500$it"
                     } ?: "",
                     status = "Upcoming",
+                    releaseDate = releaseDate,
                     year = releaseDate?.take(4) ?: ""
                 )
 
@@ -152,8 +153,7 @@ class details : AppCompatActivity() {
                     "Added to Upcoming!",
                     Toast.LENGTH_SHORT
                 ).show()
-                val addshow = findViewById<Button>(R.id.addbtn)
-                addshow.visibility = View.GONE
+                showAddedAnimation()
 
             } catch (e: Exception) {
                 android.util.Log.e("Dowatch", "Upcoming insert failed", e)
@@ -176,6 +176,16 @@ class details : AppCompatActivity() {
             }
 
             movieDetails = response
+
+            val externalKey = "${mediaType}_$id"
+            val app = application as Application
+            val existingShow = app.database.showDao().getShowByExternalId(externalKey)
+            if (existingShow != null) {
+                val addshow = findViewById<Button>(R.id.addbtn)
+                addshow.text = "Added to Watchlist"
+                addshow.isClickable = false
+                addshow.alpha = 1.0f
+            }
 
             val title = findViewById<TextView>(R.id.title)
             val posterarea = findViewById<ImageView>(R.id.poster)
@@ -322,11 +332,11 @@ class details : AppCompatActivity() {
             }
 
             Glide.with(this@details)
-                .load(posterUrl)
+                .art(posterUrl, "${mediaType}_$id")
                 .into(posterarea)
 
             Glide.with(this@details)
-                .load(backdropUrl ?: posterUrl)
+                .art(backdropUrl ?: posterUrl, "${mediaType}_$id")
                 .into(header)
 
                     try {
@@ -360,7 +370,7 @@ class details : AppCompatActivity() {
                             }
 
                             Glide.with(this@details)
-                                .load(imageUrl)
+                                .art(imageUrl, "${mediaType}_$id")
                                 .placeholder(R.drawable.round_account_circle_24)
                                 .error(R.drawable.round_account_circle_24)
                                 .circleCrop()
@@ -405,7 +415,7 @@ class details : AppCompatActivity() {
                                 }
 
                                 Glide.with(this@details)
-                                    .load(imageUrl)
+                                    .art(imageUrl, "${mediaType}_$id")
                                     .circleCrop()
                                     .into(personView.findViewById(R.id.peoplepic))
 
@@ -557,7 +567,7 @@ class details : AppCompatActivity() {
                 }
 
                 Glide.with(this@details)
-                    .load(posterUrl)
+                    .art(posterUrl, "${mediaType}_$id")
                     .into(posterurl)
 
             } catch (e: Exception) {
@@ -628,9 +638,8 @@ class details : AppCompatActivity() {
                         "Added to Watchlist",
                         Toast.LENGTH_SHORT
                     ).show()
-                    val addshow = findViewById<Button>(R.id.addbtn)
-                    addshow.visibility=View.GONE
                     dialog.dismiss()
+                    showAddedAnimation()
 
                 } catch (e: Exception) {
                     android.util.Log.e("Dowatch", "Insert failed", e)
@@ -643,6 +652,36 @@ class details : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private fun showAddedAnimation() {
+        val addshow = findViewById<Button>(R.id.addbtn)
+        val confettiView = findViewById<ConfettiView>(R.id.confettiView)
+
+        addshow.text = "Added to Watchlist"
+        addshow.isClickable = false
+        addshow.alpha = 1.0f
+
+        addshow.animate()
+            .scaleX(1.15f)
+            .scaleY(1.15f)
+            .setDuration(180)
+            .setInterpolator(android.view.animation.OvershootInterpolator(3.0f))
+            .withEndAction {
+                addshow.animate()
+                    .scaleX(1.0f)
+                    .scaleY(1.0f)
+                    .setDuration(250)
+                    .setInterpolator(android.view.animation.BounceInterpolator())
+                    .start()
+            }
+            .start()
+
+        val location = IntArray(2)
+        addshow.getLocationOnScreen(location)
+        val originX = location[0] + (addshow.width / 2f)
+        val originY = location[1] + (addshow.height / 2f)
+        confettiView?.startConfetti(originX, originY)
     }
 
 }

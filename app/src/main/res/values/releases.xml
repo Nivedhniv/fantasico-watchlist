@@ -1,0 +1,11 @@
+<resources>
+    <string name="release_plan">Plan To Watch</string>
+    <string name="release_remove">Remove</string>
+    <string name="release_confirm">Remove “%1$s” from your library?</string>
+    <string name="release_heading">What\'s New</string>
+    <string name="release_pages">What\'s New  ·  %1$d of %2$d</string>
+    <string name="release_today">Released today</string>
+    <string name="release_on">Released %1$s</string>
+    <string name="release_unknown">Released</string>
+    <string name="trending_pages">Trending Today  ·  %1$d of %2$d</string>
+</resources>
