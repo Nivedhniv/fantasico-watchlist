@@ -10,18 +10,43 @@ DoWatch is an Android application for organising movies and TV shows. Users can 
 
 ## Features
 
-| Feature | Description |
-|---|---|
-| Search and discovery | Find movies and TV shows using TMDB |
-| Watchlist management | Keep all saved titles in one place |
-| Viewing status | Organise titles as planned, watching or completed |
-| Ratings and reviews | Rate titles and record your opinions |
-| Personal notes | Attach notes to any saved title |
-| Upcoming titles | Track planned releases and their dates |
-| Cinematic interface | Artwork, fading backdrops and custom colours |
-| Local storage | Watchlist data is saved on the device with Room |
+### Discover what to watch
 
-The app also features **DoChick**, the DoWatch mascot.
+Home greets you by name and puts **new releases from your watchlist** ahead of up to ten movies and TV shows trending today on TMDB.
+
+- Save an upcoming title to track its release date. Once released, it stays in the carousel until you move it to **Plan to Watch** or remove it.
+- Swipe through cards or drag across the indicator dots. The carousel advances every five seconds, pauses while you swipe and loops back to the start.
+- Pull down on Home to refresh trending titles. Watchlist changes appear automatically.
+- Search for movies and TV shows or revisit recent searches. Tap a search result or trending card to see its details. If you’ve already saved it, DoWatch opens your watchlist entry.
+
+### Browse your watchlist
+
+Each row on Home previews up to ten posters. Tap the arrow beside a section title to open the full collection in a three-column bottom sheet. Long-press a poster in either view for quick actions. Removing a title updates both views.
+
+| Section | Order |
+|---|---|
+| Currently Watching | Oldest additions first |
+| Upcoming | Earliest release first, unknown dates last |
+| Plan to Watch | Oldest additions first |
+| Completed | Newest additions first |
+| Dropped | Newest additions first |
+
+### Explore a title
+
+- Tap a poster to see it expand into the details screen with a gradual blur. Going back returns the poster to its original position.
+- Expand descriptions longer than five lines with **Read more**. Tap **Read less** to collapse them again.
+- Browse cast and crew, including character names and production roles.
+- Track viewing progress, rate titles and save reviews and personal notes.
+
+### Profile and navigation
+
+- Edit your nickname, choose a profile picture and check your watchlist dashboard in Account.
+- Enjoy custom colours, poster-matched lighting, fading backdrops and **DoChick**, the DoWatch mascot.
+- Switch sections with the animated bottom navigation bar. On supported Android versions, swipe back from Search, About or Help Centre/Terms to preview the previous screen.
+
+### Local storage and caching
+
+DoWatch saves your watchlist on your device using Room. It temporarily caches searches, trending results and title details during a session. Saved titles keep cached artwork and details across sessions. Removing a title also clears its persistent cache.
 
 <!-- ## Screenshots
 
@@ -34,10 +59,10 @@ The app also features **DoChick**, the DoWatch mascot.
 ## Tech Stack
 
 - **Language:** Kotlin
-- **UI:** XML layouts
+- **UI:** XML layouts, Android fragments and bottom sheets
 - **Platform:** Android SDK
 - **Database:** Room
-- **Data source:** TMDB API
+- **Data source:** TMDB API via Retrofit
 - **IDE:** Android Studio
 
 ## Getting Started
@@ -69,7 +94,6 @@ The app also features **DoChick**, the DoWatch mascot.
 
 - Home-screen widgets
 - Notifications for upcoming titles
-- Improved caching and performance
 - Interface and usability refinements
 
 ## Contributing
