@@ -32,6 +32,7 @@
         </activity>
         <activity
             android:name=".Search"
+            android:theme="@style/Theme.DoWatch.PagePreview"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -44,18 +45,22 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".details"
+            android:theme="@style/Theme.DoWatch.Poster"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".usr_details"
+            android:theme="@style/Theme.DoWatch.Poster"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Terms"
+            android:theme="@style/Theme.DoWatch.PagePreview"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".About"
+            android:theme="@style/Theme.DoWatch.PagePreview"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

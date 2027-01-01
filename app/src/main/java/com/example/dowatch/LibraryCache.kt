@@ -103,6 +103,15 @@ internal class CachedTmdb(private val remote: TmdbApi) : TmdbApi {
         fetch().also { LibraryCache.put(key, gson.toJson(it).toByteArray(), started) }
     }
 
+    suspend fun refreshTrending(): TmdbSearchResponse = withContext(Dispatchers.IO) {
+        val started = LibraryCache.session
+        val key = LibraryCache.Key("trending", java.time.LocalDate.now().toString())
+        val fresh = remote.trendingToday()
+        if (fresh.results.isNullOrEmpty()) throw IOException("Empty trending response")
+        LibraryCache.put(key, gson.toJson(fresh).toByteArray(), started)
+        fresh
+    }
+
     override suspend fun trendingToday() =
         read("trending", java.time.LocalDate.now().toString()) { remote.trendingToday() }
 

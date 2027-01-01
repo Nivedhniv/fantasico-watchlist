@@ -17,6 +17,9 @@ interface ShowDao{
     @Query("SELECT * FROM Show")
     suspend fun getAllShows(): List<Show>
 
+    @Query("SELECT * FROM Show ORDER BY id")
+    fun observeShows(): kotlinx.coroutines.flow.Flow<List<Show>>
+
     @Query("SELECT * FROM Show WHERE id = :id")
     suspend fun getOne(id: Int): Show?
 

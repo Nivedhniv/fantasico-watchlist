@@ -119,7 +119,8 @@ class LibrarySheet : BottomSheetDialogFragment(R.layout.library_sheet) {
                 true
             }
             holder.itemView.setOnClickListener {
-                it.context.startActivity(Intent(it.context, usr_details::class.java)
+                holder.cell.card.findViewById<android.widget.ImageView>(R.id.img)
+                    .openPoster(Intent(it.context, usr_details::class.java)
                     .putExtra("SHOW_ID", show.id))
             }
         }

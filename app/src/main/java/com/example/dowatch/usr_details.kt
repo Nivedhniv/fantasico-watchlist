@@ -20,20 +20,20 @@ import kotlinx.coroutines.launch
 import kotlin.collections.forEach
 import androidx.core.view.isVisible
 import android.util.Log
-import android.text.TextUtils
 import android.widget.RatingBar
 import android.widget.Toast
-import android.widget.HorizontalScrollView
 import org.w3c.dom.Text
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.Date
 
 class usr_details : AppCompatActivity() {
+    private lateinit var posterOpened: kotlinx.coroutines.Deferred<Unit>
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_usr_details)
+        posterOpened = installPosterMotion(savedInstanceState != null)
 
         val back = findViewById<ImageButton>(R.id.Back)
 
@@ -46,7 +46,7 @@ class usr_details : AppCompatActivity() {
             insets
         }
         back.setOnClickListener {
-            finish()
+            onBackPressedDispatcher.onBackPressed()
         }
 
         val loading = findViewById<FrameLayout>(R.id.loading)
@@ -280,7 +280,7 @@ class usr_details : AppCompatActivity() {
                                 "Deleted",
                                 Toast.LENGTH_LONG
                             ).show()
-                            finish()
+                            onBackPressedDispatcher.onBackPressed()
                         } catch (e: Exception) {
                             Toast.makeText(
                                 this@usr_details,
@@ -435,51 +435,7 @@ class usr_details : AppCompatActivity() {
                 findViewById<LinearLayout>(R.id.genreContainer)
             val about = findViewById<TextView>(R.id.about)
 
-            val readMore = findViewById<TextView>(R.id.click)
-            val readGrad = findViewById<View>(R.id.reveal)
-            var expanded = false
-
-            readMore.setOnClickListener {
-                expanded = !expanded
-
-                about.animate()
-                    .alpha(0f)
-                    .setDuration(120)
-                    .withEndAction {
-                        if (expanded) {
-                            about.maxLines = Int.MAX_VALUE
-                            about.ellipsize = null
-                            about.setPadding(
-                                about.paddingLeft,
-                                about.paddingTop,
-                                about.paddingRight,
-                                (40 * resources.displayMetrics.density).toInt()
-                            )
-                            readMore.text = "Read Less"
-                            readGrad.visibility = View.GONE
-                        } else {
-                            about.maxLines = 5
-                            about.ellipsize = TextUtils.TruncateAt.END
-                            readMore.text = "Read More"
-                            readGrad.visibility = View.VISIBLE
-                            about.setPadding(
-                                about.paddingLeft,
-                                about.paddingTop,
-                                about.paddingRight,
-                                (20 * resources.displayMetrics.density).toInt()
-                            )
-                        }
-
-                        about.alpha = 0f
-                        about.animate()
-                            .alpha(1f)
-                            .setDuration(180)
-                            .start()
-                    }
-                    .start()
-            }
-
-            about.text = response.overview ?: "No description available."
+            about.bindAbout(response.overview, findViewById(R.id.click))
 
             val date = response.release_date
                 ?.takeIf { it.isNotBlank() }
@@ -578,113 +534,7 @@ class usr_details : AppCompatActivity() {
                 .art(backdropUrl ?: posterUrl, "${mediaType}_$id")
                 .into(header)
 
-            try {
-                    // Fetch credits only once
-                    val credits = when (mediaType) {
-                        "tv" -> TmdbRetrofitClient.api.getTvCredits(response.id.toInt())
-                        else -> TmdbRetrofitClient.api.getMovieCredits(response.id.toInt())
-                    }
-
-                    // Display cast
-                    val castContainer =
-                        findViewById<LinearLayout>(R.id.castContainer)
-
-                    castContainer.removeAllViews()
-
-                    credits.cast.orEmpty().take(10).forEach { member ->
-                        val personView = layoutInflater.inflate(
-                            R.layout.roundpic,
-                            castContainer,
-                            false
-                        )
-
-                        personView.findViewById<TextView>(R.id.name).text =
-                            member.name
-
-                        personView.findViewById<TextView>(R.id.role).text =
-                            member.character ?: "Actor"
-
-                        val imageUrl = member.profile_path?.let {
-                            "https://image.tmdb.org/t/p/w185$it"
-                        }
-
-                        Glide.with(this@usr_details)
-                            .art(imageUrl, "${mediaType}_$id")
-                            .placeholder(R.drawable.round_account_circle_24)
-                            .error(R.drawable.round_account_circle_24)
-                            .circleCrop()
-                            .into(personView.findViewById(R.id.peoplepic))
-
-                        castContainer.addView(personView)
-                    }
-
-                    // Display crew using the SAME credits response
-                    val crewContainer =
-                        findViewById<LinearLayout>(R.id.crewContainer)
-
-                    crewContainer.removeAllViews()
-
-                    credits.crew.orEmpty()
-                        .filter {
-                            it.job in listOf(
-                                "Director",
-                                "Writer",
-                                "Screenplay",
-                                "Original Music Composer"
-                            )
-                        }
-                        .distinctBy { "${it.id}_${it.job}" }
-                        .take(10)
-                        .forEach { member ->
-                            val personView = layoutInflater.inflate(
-                                R.layout.roundpic,
-                                crewContainer,
-                                false
-                            )
-
-                            personView.findViewById<TextView>(R.id.name).text =
-                                member.name
-
-                            personView.findViewById<TextView>(R.id.role).text =
-                                member.job ?: member.department ?: "Crew"
-
-                            val imageUrl = member.profile_path?.let {
-                                "https://image.tmdb.org/t/p/w185$it"
-                            }
-
-                            Glide.with(this@usr_details)
-                                .art(imageUrl, "${mediaType}_$id")
-                                .placeholder(R.drawable.round_account_circle_24)
-                                .error(R.drawable.round_account_circle_24)
-                                .circleCrop()
-                                .into(personView.findViewById(R.id.peoplepic))
-
-                            crewContainer.addView(personView)
-                        }
-                // After the cast and crew loops finish
-                val castScroll = findViewById<HorizontalScrollView>(R.id.castScroll)
-                val castTitle = findViewById<TextView>(R.id.castTitle)
-
-                val crewScroll = findViewById<HorizontalScrollView>(R.id.crewScroll)
-                val crewTitle = findViewById<TextView>(R.id.crewTitle)
-
-                val hasCast = castContainer.childCount > 0
-                val hasCrew = crewContainer.childCount > 0
-
-                castScroll.visibility = if (hasCast) View.VISIBLE else View.GONE
-                castTitle.visibility = if (hasCast) View.VISIBLE else View.GONE
-
-                crewScroll.visibility = if (hasCrew) View.VISIBLE else View.GONE
-                crewTitle.visibility = if (hasCrew) View.VISIBLE else View.GONE
-
-                } catch (e: Exception) {
-                    Log.e(
-                        "TMDB_CREDITS",
-                        "Failed to load cast/crew for $response.id($mediaType)",
-                        e
-                    )
-
-                }
+            loadCredits(response.id.toInt(), mediaType, posterOpened)
             true
 
         } catch (e: Exception) {
@@ -704,7 +554,7 @@ class usr_details : AppCompatActivity() {
             val goback = findViewById<Button>(R.id.goback)
 
             goback.setOnClickListener {
-                finish()
+                onBackPressedDispatcher.onBackPressed()
             }
 
             false

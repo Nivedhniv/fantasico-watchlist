@@ -102,6 +102,7 @@
 
                 </FrameLayout>
                 <com.google.android.material.card.MaterialCardView
+                    app:strokeWidth="0dp"
                     android:layout_width="150dp"
                     android:layout_height="200dp"
                     android:layout_gravity="start|top"

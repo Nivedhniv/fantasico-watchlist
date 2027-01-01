@@ -1,0 +1,5 @@
+<resources>
+    <string name="about_more">Read more</string>
+    <string name="about_less">Read less</string>
+    <string name="about_empty">No description available.</string>
+</resources>

@@ -29,6 +29,14 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var viewPager: ViewPager2
     private lateinit var navPillContainer: View
+    private lateinit var navCard: com.google.android.material.card.MaterialCardView
+    private lateinit var searchButton: ImageButton
+    private var openingSearch = false
+    private val launchSearch = Runnable {
+        if (openingSearch && !isFinishing && !isDestroyed) {
+            startActivity(Intent(this, Search::class.java))
+        }
+    }
     private lateinit var navIndicator: View
     private lateinit var navTabs: List<View>
     private lateinit var navIcons: List<ImageView>
@@ -66,7 +74,8 @@ class MainActivity : AppCompatActivity() {
         navPillContainer = findViewById(R.id.nav_pill_container)
         navIndicator = findViewById(R.id.nav_indicator)
 
-        val navCard = findViewById<com.google.android.material.card.MaterialCardView>(R.id.nav_card)
+        navCard = findViewById(R.id.nav_card)
+        searchButton = findViewById(R.id.nav_search)
         val surfaceColor = MaterialColors.getColor(
             navCard,
             com.google.android.material.R.attr.colorSurface,
@@ -81,6 +90,8 @@ class MainActivity : AppCompatActivity() {
         val glassBg = androidx.core.graphics.ColorUtils.setAlphaComponent(surfaceColor, 180)
         val glassStroke = androidx.core.graphics.ColorUtils.setAlphaComponent(onSurfaceColor, 65)
 
+        // Keep the indicator and its shadow visible beyond the rounded outline.
+        navCard.clipToOutline = false
         navCard.setCardBackgroundColor(glassBg)
         navCard.strokeColor = glassStroke
         navCard.strokeWidth = (1.2f * resources.displayMetrics.density).toInt()
@@ -166,6 +177,18 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
+        // Follow the measured tab width when the available window shrinks.
+        navTabs.first().addOnLayoutChangeListener { _, left, _, right, _, oldLeft, _, oldRight, _ ->
+            val width = right - left
+            if (width > 0 && width != oldRight - oldLeft) {
+                val inset = (navIndicator.layoutParams as android.view.ViewGroup.MarginLayoutParams).marginStart
+                val params = navIndicator.layoutParams
+                params.width = (width - 2 * inset).coerceAtLeast(1)
+                navIndicator.layoutParams = params
+                applyNavProgress(currentNavProgress)
+            }
+        }
+
         navIndicator.post {
             applyNavProgress(viewPager.currentItem.toFloat())
             navTabs.forEachIndexed { index, tab ->
@@ -183,7 +206,10 @@ class MainActivity : AppCompatActivity() {
                     if (isNavbarCompact) {
                         setNavbarCompact(false)
                     }
-                    navDownX = event.x
+                    if (openingSearch) return@setOnTouchListener false
+                    settleControls()
+                    // Local coordinates move with the stretched pill.
+                    navDownX = event.rawX
                     isDraggingNav = false
                     dragStartProgress = currentNavProgress
                     animateIndicatorScale(true)
@@ -191,14 +217,15 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 MotionEvent.ACTION_MOVE -> {
-                    val dx = event.x - navDownX
+                    val dx = event.rawX - navDownX
                     if (!isDraggingNav && abs(dx) > navTouchSlop) {
                         isDraggingNav = true
                         viewPager.beginFakeDrag()
                     }
                     if (isDraggingNav) {
-                        val targetProgress = (dragStartProgress + (dx / tabWidth))
-                            .coerceIn(0f, (TAB_COUNT - 1).toFloat())
+                        val rawProgress = dragStartProgress + dx / tabWidth
+                        val targetProgress = rawProgress.coerceIn(0f, (TAB_COUNT - 1).toFloat())
+                        pullEdge((rawProgress - targetProgress) * tabWidth)
                         val deltaProgress = targetProgress - currentNavProgress
                         if (viewPager.isFakeDragging) {
                             viewPager.fakeDragBy(-deltaProgress * pageWidth)
@@ -209,6 +236,7 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 MotionEvent.ACTION_UP -> {
+                    settleControls()
                     animateIndicatorScale(false)
                     if (isDraggingNav) {
                         isDraggingNav = false
@@ -225,6 +253,7 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 MotionEvent.ACTION_CANCEL -> {
+                    settleControls()
                     animateIndicatorScale(false)
                     if (isDraggingNav) {
                         isDraggingNav = false
@@ -241,12 +270,79 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        findViewById<ImageButton>(R.id.nav_search).setOnClickListener {
-            if (isNavbarCompact) {
-                setNavbarCompact(false)
+        searchButton.setOnTouchListener { _, event ->
+            if (!openingSearch && !isDraggingNav) {
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> {
+                        setNavbarCompact(false)
+                        searchButton.animate().cancel()
+                        searchButton.animate().scaleX(0.87f).scaleY(0.87f)
+                            .translationX(-dp(4f)).setDuration(75L)
+                            .setInterpolator(pressInterpolator).start()
+                    }
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> settleControls()
+                }
             }
-            startActivity(Intent(this, Search::class.java))
+            false // Keep normal click handling, including accessibility clicks.
         }
+        searchButton.setOnClickListener {
+            if (openingSearch || isDraggingNav) return@setOnClickListener
+            openingSearch = true
+            setNavbarCompact(false)
+            // Start from a compressed pose even for quick taps and keyboard clicks.
+            searchButton.animate().cancel()
+            navCard.animate().cancel()
+            searchButton.scaleX = 0.88f
+            searchButton.scaleY = 0.88f
+            searchButton.translationX = -dp(5f)
+            navCard.translationX = -dp(6f)
+            navCard.scaleX = 0.985f
+            settleControls(230L, OvershootInterpolator(2.6f))
+            if (android.animation.ValueAnimator.areAnimatorsEnabled()) {
+                searchButton.postDelayed(launchSearch, 145L)
+            } else {
+                launchSearch.run()
+            }
+        }
+    }
+
+    private fun dp(value: Float) = value * resources.displayMetrics.density
+
+    private fun pullEdge(extra: Float) {
+        navCard.animate().cancel()
+        searchButton.animate().cancel()
+        // Saturating resistance keeps long drags within the screen margins.
+        val pull = extra / (abs(extra) + dp(36f))
+        val amount = abs(pull)
+        navCard.translationX = dp(5f) * pull
+        navCard.scaleX = 1f + 0.032f * amount
+        navCard.scaleY = 1f - 0.022f * amount
+        searchButton.translationX = dp(7f) * pull
+        searchButton.scaleX = 1f - 0.04f * amount
+        searchButton.scaleY = 1f + 0.025f * amount
+    }
+
+    private fun settleControls(
+        duration: Long = 300L,
+        curve: OvershootInterpolator = releaseInterpolator
+    ) {
+        for (control in listOf<View>(navCard, searchButton)) {
+            control.animate().cancel()
+            control.animate().translationX(0f).scaleX(1f).scaleY(1f)
+                .setDuration(duration).setInterpolator(curve).start()
+        }
+    }
+
+    override fun onPause() {
+        searchButton.removeCallbacks(launchSearch)
+        openingSearch = false
+        for (control in listOf<View>(navCard, searchButton)) {
+            control.animate().cancel()
+            control.translationX = 0f
+            control.scaleX = 1f
+            control.scaleY = 1f
+        }
+        super.onPause()
     }
 
     fun navigateToTab(index: Int, smoothScroll: Boolean = true) {

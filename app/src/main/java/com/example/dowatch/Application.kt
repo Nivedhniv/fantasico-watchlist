@@ -23,6 +23,9 @@ class Application : Application() {
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityPreCreated(activity: Activity, savedInstanceState: Bundle?) {
                 ThemeManager.applyTheme(activity)
+                if (activity is details || activity is usr_details) {
+                    activity.theme.applyStyle(R.style.PosterWindowOverlay, true)
+                }
             }
 
             private var activities = 0

@@ -13,39 +13,6 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <LinearLayout
-            android:id="@+id/toppanel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:outlineAmbientShadowColor="@color/black"
-            android:outlineProvider="none"
-            android:visibility="gone"
-            app:cardCornerRadius="0dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <TextView
-                android:id="@+id/greeting"
-                android:layout_width="250dp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start|center"
-                android:layout_marginStart="20dp"
-                android:text="@string/greetings"
-                android:textColor="?attr/colorPrimary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_weight="1">
-
-            </View>
-
-        </LinearLayout>
-
         <FrameLayout
             android:id="@+id/loading"
             android:layout_width="match_parent"
@@ -66,7 +33,13 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <ScrollView
+            <com.example.dowatch.HomeGlowLayer
+                android:id="@+id/homeGlowLayer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no" />
+
+            <com.example.dowatch.HomeScrollView
                 android:id="@+id/content"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -83,6 +56,8 @@
 
                     <LinearLayout
                         android:id="@+id/released"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="20dp"
@@ -289,7 +264,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="50dp"
                         android:layout_marginTop="8dp"
-                        android:paddingHorizontal="10dp"
+                        android:paddingHorizontal="20dp"
                         android:gravity="center_vertical"
                         android:drawableEnd="@drawable/more_arrow"
                         android:background="?attr/selectableItemBackground"
@@ -310,7 +285,7 @@
                                 android:id="@+id/completed"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:paddingStart="20dp"
+                                android:paddingStart="10dp"
                                 android:paddingEnd="8dp"
                                 android:orientation="horizontal" />
                         </HorizontalScrollView>
@@ -365,12 +340,36 @@
                     </FrameLayout>
 
                 </LinearLayout>
-            </ScrollView>
+            </com.example.dowatch.HomeScrollView>
 
-            <ImageView
+            <LinearLayout
+                android:id="@+id/toppanel"
                 android:layout_width="match_parent"
-                android:layout_height="20dp"
-                android:src="@drawable/gradient" />
+                android:layout_height="wrap_content"
+                android:layout_gravity="top"
+                android:orientation="horizontal"
+                android:paddingVertical="10dp"
+                android:background="@android:color/transparent"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/greeting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="20dp"
+                    android:text="@string/greetings"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+            <ProgressBar
+                android:id="@+id/homeRefreshProgress"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="10dp"
+                android:indeterminateTint="?attr/colorPrimary"
+                android:visibility="gone" />
         </FrameLayout>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

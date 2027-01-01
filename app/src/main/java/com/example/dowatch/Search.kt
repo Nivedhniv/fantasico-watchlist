@@ -68,6 +68,7 @@ class Search : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_search)
+        installPageBackPreview()
 
         mainView = findViewById(R.id.main)
 
@@ -349,7 +350,7 @@ class Search : AppCompatActivity() {
                             openDetails(
                                 result.id,
                                 mediaType,
-                                posterUrl
+                                posterUrl, poster
                             )
                         }
                     }
@@ -387,10 +388,11 @@ class Search : AppCompatActivity() {
     private suspend fun openDetails(
         externalId: Int,
         mediaType: String,
-        posterUrl: String?
+        posterUrl: String?,
+        origin: ImageView
     ) {
         try {
-            startActivity(detailsIntent("${mediaType}_$externalId", posterUrl))
+            origin.openPoster(detailsIntent("${mediaType}_$externalId", posterUrl))
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

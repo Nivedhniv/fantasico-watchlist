@@ -27,5 +27,8 @@ object TmdbRetrofitClient {
         .addConverterFactory(GsonConverterFactory.create())
         .build()
 
-    val api: TmdbApi = CachedTmdb(retrofit.create(TmdbApi::class.java))
+    private val cached = CachedTmdb(retrofit.create(TmdbApi::class.java))
+    val api: TmdbApi = cached
+
+    suspend fun refreshTrending() = cached.refreshTrending()
 }

@@ -103,6 +103,7 @@
 
                 </FrameLayout>
                 <com.google.android.material.card.MaterialCardView
+                    app:strokeWidth="0dp"
                     android:layout_width="150dp"
                     android:layout_height="200dp"
                     android:layout_gravity="start|top"
@@ -207,35 +208,25 @@
                         android:layout_marginRight="20dp"
                         android:background="@drawable/cardlight"
                         android:layout_height="wrap_content">
-                        <FrameLayout
+                        <TextView
+                            android:id="@+id/about"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:textSize="15sp"
-                                android:paddingStart="20dp"
-                                android:maxLines="5"
-                                android:ellipsize="end"
-                                android:paddingTop="20dp"
-                                android:paddingEnd="20dp"
-                                android:paddingBottom="20dp"
-                                android:id="@+id/about"
-                                android:layout_height="wrap_content"
-                                />
-                            <View
-                                android:layout_width="match_parent"
-                                android:layout_height="60dp"
-                                android:id="@+id/reveal"
-                                android:layout_gravity="bottom"
-                                android:background="@drawable/cardgrad"/>
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Click to expand"
-                                android:id="@+id/click"
-                                android:paddingBottom="10dp"
-                                android:layout_gravity="bottom|center"/>
-                        </FrameLayout>
+                            android:layout_height="wrap_content"
+                            android:padding="20dp"
+                            android:textSize="15sp"
+                            android:maxLines="5"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:id="@+id/click"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:gravity="center"
+                            android:background="?attr/selectableItemBackground"
+                            android:text="@string/about_more"
+                            android:textColor="?attr/colorPrimary"
+                            android:visibility="gone" />
                 </LinearLayout>
                 <TextView
                     android:layout_width="match_parent"

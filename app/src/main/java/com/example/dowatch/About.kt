@@ -21,6 +21,7 @@ class About : AppCompatActivity() {
         enableEdgeToEdge()
 
         setContentView(R.layout.activity_about)
+        installPageBackPreview()
 
         val back = findViewById<ImageButton>(R.id.Back)
 

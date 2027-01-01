@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -11,10 +13,11 @@
         android:importantForAccessibility="no" />
 
     <com.google.android.material.card.MaterialCardView
+        app:strokeWidth="0dp"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_margin="16dp"
-        app:cardElevation="0dp"
+        app:cardElevation="40dp"
         app:cardCornerRadius="20dp"
         app:cardBackgroundColor="#202027">
 
@@ -26,7 +29,7 @@
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="190dp"
+            android:layout_height="150dp"
             android:layout_gravity="bottom"
             android:background="@drawable/release_fade" />
 
@@ -43,7 +46,7 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="2"
-                android:textColor="@color/white"
+                android:textColor="?attr/colorPrimary"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
